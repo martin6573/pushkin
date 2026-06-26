@@ -1,0 +1,811 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>普希金發展管理顧問有限公司 | Pushkin Development & Management Consulting Ltd.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: #fff;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1e3a5f;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2c5282;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: #1e3a5f;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #2c5282;
+            margin: 1rem auto 0;
+        }
+
+        .about-content {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #2c5282;
+        }
+
+        .info-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .info-card p {
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #2c5282;
+            font-weight: bold;
+        }
+
+        .courses-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            margin: 2rem auto;
+        }
+
+        .course-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #2c5282;
+            transition: transform 0.3s;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .course-card:hover {
+            transform: translateX(5px);
+        }
+
+        .course-info h4 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-info .duration {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-info .tag {
+            display: inline-block;
+            background: #2c5282;
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-info .tool-tag {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 0.4rem;
+            margin-bottom: 0.4rem;
+            border: 1px solid #cbd5e0;
+        }
+
+        .course-info ul {
+            margin-top: 1rem;
+            padding-left: 1.25rem;
+        }
+
+        .course-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        .checkout-btn {
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            white-space: nowrap;
+            background: linear-gradient(135deg, #2c5282 0%, #1e3a5f 100%);
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(44, 82, 130, 0.4);
+        }
+
+        .registration-page {
+            display: none;
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .registration-page.active {
+            display: block;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .form-header h2::after {
+            display: none;
+        }
+
+        .course-date {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3a5f;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2c5282;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .submit-btn,
+        .back-btn {
+            flex: 1;
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .back-btn {
+            background: #6c757d;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+            transform: scale(1.02);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h3,
+        .success-message p {
+            color: #155724;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-spinner {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2c5282;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .contact-section {
+            background: #1e3a5f;
+            color: #fff;
+            border-radius: 15px;
+            margin: 2rem auto;
+        }
+
+        .contact-section h2 {
+            color: #fff;
+        }
+
+        .contact-section h2::after {
+            background: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #1a2f4a;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .course-card {
+                grid-template-columns: 1fr;
+            }
+
+            .register-btn {
+                width: 100%;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>普希金發展管理顧問有限公司</h1>
+                <p>Pushkin Development & Management Consulting Ltd.</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">關於我們</a></li>
+            <li><a href="#services">服務項目</a></li>
+            <li><a href="#courses">課程資訊</a></li>
+            <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <h2>關於我們</h2>
+        <div class="about-content">
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                普希金發展管理顧問有限公司致力於提供企業管理顧問、人才培訓與數位轉型服務。
+                我們結合實務經驗與 AI 工具，協助企業提升營運效率、強化組織能力，並打造可落地的成長方案。
+            </p>
+
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>統一編號</h3>
+                    <p>68134977</p>
+                </div>
+                <div class="info-card">
+                    <h3>公司聯絡人</h3>
+                    <p>陳小姐</p>
+                </div>
+                <div class="info-card">
+                    <h3>服務地區</h3>
+                    <p>台灣, 越南</p>
+                </div>
+                <div class="info-card">
+                    <h3>聯絡地址 / 電話</h3>
+                    <p>104 台北市中山區松江路200號3樓之1<br>02-2508-2232</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>服務項目</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>企業管理顧問</h3>
+                <p>提供企業營運診斷與管理制度優化，協助組織建立可持續的成長機制。</p>
+                <ul>
+                    <li>經營策略規劃</li>
+                    <li>流程與制度優化</li>
+                    <li>組織與績效設計</li>
+                    <li>主管管理能力提升</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>企業培訓課程設計</h3>
+                <p>依據企業需求客製課程，從新手到主管，建立完整學習地圖與落地應用。</p>
+                <ul>
+                    <li>新人與主管培訓</li>
+                    <li>工作坊與實作課</li>
+                    <li>內訓講師培育</li>
+                    <li>AI 工具應用課程</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>數位轉型諮詢</h3>
+                <p>導入適合的數位工具與 AI 流程，提升溝通效率、知識管理與跨部門協作。</p>
+                <ul>
+                    <li>流程數位化導入</li>
+                    <li>知識庫建立</li>
+                    <li>協作工具整合</li>
+                    <li>數據化營運分析</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="courses-section">
+        <h2>企業培訓課程資訊</h2>
+        <div class="course-list">
+                        <div class="course-card">
+                <div class="course-info">
+                    <h4>AI 創意行銷與多媒體內容生成實戰班</h4>
+                    <p class="duration">時數：2 天（共 12 小時）　｜　開課日期：2026-09-15</p>
+                    <div>
+                        <span class="tag">AI 行銷</span>
+                        <span class="tag">多媒體內容</span>
+                        <span class="tag">品牌應用</span>
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <span class="tool-tag">ChatGPT</span>
+                        <span class="tool-tag">Midjourney</span>
+                        <span class="tool-tag">Gamma</span>
+                        <span class="tool-tag">Canva AI</span>
+                        <span class="tool-tag">Perplexity</span>
+                    </div>
+                    <p style="margin-top: 1rem;">協助服務業掌握生成式 AI 在行銷領域的實務應用，強化品牌圖文與影音內容產製效率，提升社群經營成效並降低外包成本。</p>
+                    <ul>
+                        <li>服務業生成式 AI 趨勢與商業應用場景概論</li>
+                        <li>提示工程（Prompt Engineering）核心邏輯與實務技巧</li>
+                        <li>品牌風格定義與 AI 溝通語境設定</li>
+                        <li>AI 版權爭議解析與風險防範</li>
+                    </ul>
+                </div>
+                <div class="course-actions">
+                    <button class="checkout-btn" onclick="openRegistration('AI 創意行銷與多媒體內容生成實戰班', '2026-09-15')">立即購買</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-info">
+                    <h4>AI 智慧專案管理與高勝率標案製作班</h4>
+                    <p class="duration">時數：2 天（共 12 小時）　｜　開課日期：2026-09-22</p>
+                    <div>
+                        <span class="tag">專案管理</span>
+                        <span class="tag">政府標案</span>
+                        <span class="tag">AI 實務</span>
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <span class="tool-tag">Claude</span>
+                        <span class="tool-tag">ChatPDF</span>
+                        <span class="tool-tag">Midjourney</span>
+                        <span class="tool-tag">Notion AI</span>
+                    </div>
+                    <p style="margin-top: 1rem;">運用 AI 強化政府採購標案分析、專案規劃與計畫書撰寫流程，提升提案效率、內容品質與整體競爭力。</p>
+                    <ul>
+                        <li>標案文件 AI 輔助解讀方法：快速提取關鍵要求與限制</li>
+                        <li>AI 輔助專案管理：從任務分解到時程規劃的數位化應用</li>
+                        <li>AI 圖像生成技巧：如何產出符合專案情境的視覺圖</li>
+                    </ul>
+                </div>
+                <div class="course-actions">
+                    <button class="checkout-btn" onclick="openRegistration('AI 智慧專案管理與高勝率標案製作班', '2026-09-22')">立即購買</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registration" class="registration-page">
+        <div class="form-container">
+            <div class="form-header">
+                <h2 id="form-course-title">課程報名</h2>
+                <p class="course-date" id="form-course-date">開課日期：</p>
+            </div>
+
+            <form id="registration-form" onsubmit="submitRegistration(event)">
+                <div class="form-group">
+                    <label for="name">姓名 *</label>
+                    <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">電話 *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="請輸入您的聯絡電話">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="請輸入您的 Email">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="back-btn" onclick="closeRegistration()">返回課程頁</button>
+                    <button type="submit" class="submit-btn" id="submit-btn">進入結帳</button>
+                </div>
+            </form>
+
+            <div class="success-message" id="success-message">
+                <h3>報名成功</h3>
+                <p>我們已收到您的報名資料，將盡快與您聯繫確認。</p>
+                <button class="back-btn" onclick="closeRegistration()" style="margin-top: 1rem;">返回課程列表</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>資料送出中，請稍候...</p>
+        </div>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <h2>聯絡我們</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>電話</h3>
+                <p>02-2508-2232</p>
+            </div>
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p>pushkinconsultants@gmail.com</p>
+            </div>
+            <div class="contact-item">
+                <h3>地址</h3>
+                <p>104 台北市中山區松江路200號3樓之1</p>
+            </div>
+            <div class="contact-item">
+                <h3>服務時間</h3>
+                <p>週一至週五 09:00-18:00</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 普希金發展管理顧問有限公司 | Pushkin Development & Management Consulting Ltd.</p>
+        <p style="margin-top: 0.5rem;">統一編號：68134977</p>
+    </footer>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx2nMxPnl2U4D6T1QOydVipU8ooJr6lovS-Aiqr92OsSurj-1h6ymL0jB2pzRptjhrJ/exec";
+
+        document.querySelectorAll("nav a").forEach((anchor) => {
+            anchor.addEventListener("click", (e) => {
+                e.preventDefault();
+                const targetId = anchor.getAttribute("href");
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+        });
+
+        let currentCourse = "";
+        let currentCourseDate = "";
+
+        function openRegistration(courseName, courseDate) {
+            currentCourse = courseName;
+            currentCourseDate = courseDate;
+
+            document.getElementById("form-course-title").textContent = courseName;
+            document.getElementById("form-course-date").textContent = `開課日期：${courseDate}`;
+
+            document.querySelectorAll("section:not(#registration)").forEach((section) => {
+                section.style.display = "none";
+            });
+            document.querySelector("nav").style.display = "none";
+            document.querySelector("header").style.display = "none";
+            document.querySelector("footer").style.display = "none";
+
+            document.getElementById("registration").classList.add("active");
+
+            document.getElementById("registration-form").reset();
+            document.getElementById("success-message").classList.remove("show");
+            document.getElementById("registration-form").style.display = "block";
+        }
+
+        function closeRegistration() {
+            document.getElementById("registration").classList.remove("active");
+
+            document.querySelectorAll("section:not(#registration)").forEach((section) => {
+                section.style.display = "block";
+            });
+            document.querySelector("nav").style.display = "block";
+            document.querySelector("header").style.display = "block";
+            document.querySelector("footer").style.display = "block";
+
+            document.getElementById("courses").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function openPurchase(courseName, courseDate) {
+            const subject = encodeURIComponent(`購買課程：${courseName}`);
+            const body = encodeURIComponent(`您好，想購買以下課程：\n\n課程名稱：${courseName}\n開課日期：${courseDate}\n\n請協助確認費用、付款方式與開立發票資訊。`);
+            window.location.href = `mailto:pushkinconsultants@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function submitRegistration(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const registrationData = {
+                courseName: currentCourse,
+                courseDate: currentCourseDate,
+                name: formData.get("name"),
+                phone: formData.get("phone"),
+                email: formData.get("email")
+            };
+
+            document.getElementById("loading-overlay").classList.add("show");
+            document.getElementById("submit-btn").disabled = true;
+
+            const url = new URL(GOOGLE_SCRIPT_URL);
+            Object.entries(registrationData).forEach(([key, value]) => {
+                url.searchParams.append(key, value || "");
+            });
+
+            fetch(url, {
+                method: "GET"
+            })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.status === "success") {
+                        document.getElementById("registration-form").style.display = "none";
+                        document.getElementById("success-message").classList.add("show");
+                    } else {
+                        throw new Error(data.message || "報名送出失敗");
+                    }
+                })
+                .catch((error) => {
+                    console.error("Registration request failed:", error);
+                    alert(`報名送出失敗，請稍後再試。\n\n錯誤訊息：${error.message}\n\n若持續失敗，請改用 http://localhost 開啟頁面，不要直接用 file:// 路徑。`);
+                })
+                .finally(() => {
+                    document.getElementById("loading-overlay").classList.remove("show");
+                    document.getElementById("submit-btn").disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>
